@@ -1,0 +1,36 @@
+{
+  "agent": "claude-code",
+  "axes": {
+    "atomicity": {
+      "reason": "Conjoins naming the winner with saying what to press next; either could ship without the other.",
+      "score": 1,
+      "suggestion": "Split the restart hint into its own requirement."
+    },
+    "comprehensibility": {
+      "reason": "Self-contained.",
+      "score": 2
+    },
+    "feasibility": {
+      "reason": "Trivially implementable.",
+      "score": 2
+    },
+    "parent_fit": {
+      "reason": "Delivers the half of the parent about knowing how a race ended.",
+      "score": 2
+    },
+    "unambiguity": {
+      "reason": "One reading: while a finished race is on screen, show both facts.",
+      "score": 2
+    },
+    "verifiability": {
+      "reason": "Both the winner's identity and the hint are directly readable from the screen.",
+      "score": 2
+    }
+  },
+  "criteria": "requirement",
+  "criteria_fingerprint": "941b3ec6f6e1c2e4311154b93f3652b2180f8965a70193734339da329202a428",
+  "model": "claude-opus-5",
+  "need": "REQ_WINNER_ANNOUNCE",
+  "reviewed_fingerprint": "dee07fb94f08ff2f46c7cdf832e5a0d955ca118947c7b62278ee00415905a61a",
+  "schema": 2
+}

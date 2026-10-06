@@ -1,0 +1,37 @@
+{
+  "agent": "claude-code",
+  "axes": {
+    "atomicity": {
+      "reason": "One obligation: show a message naming the controls while waiting.",
+      "score": 2
+    },
+    "comprehensibility": {
+      "reason": "Reads on its own.",
+      "score": 2
+    },
+    "feasibility": {
+      "reason": "Trivially implementable.",
+      "score": 2
+    },
+    "parent_fit": {
+      "reason": "Delivers the half of the parent about learning how to begin unaided.",
+      "score": 2
+    },
+    "unambiguity": {
+      "reason": "'waiting to begin a race' reads either as the opening screen only, or also as the screen after a finished race.",
+      "score": 1,
+      "suggestion": "Say which screens it covers."
+    },
+    "verifiability": {
+      "reason": "The message content is checkable, but 'waiting to begin a race' names no defined state, so a tester must decide when the obligation is live.",
+      "score": 1,
+      "suggestion": "Name the states in which the game counts as waiting."
+    }
+  },
+  "criteria": "requirement",
+  "criteria_fingerprint": "941b3ec6f6e1c2e4311154b93f3652b2180f8965a70193734339da329202a428",
+  "model": "claude-opus-5",
+  "need": "REQ_START_PROMPT",
+  "reviewed_fingerprint": "a8565347cf4606c291e921c887065d81f8e3121b36fc13544215b7cdaaedd8aa",
+  "schema": 2
+}

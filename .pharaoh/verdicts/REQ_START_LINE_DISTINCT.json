@@ -1,0 +1,40 @@
+{
+  "agent": "claude-code",
+  "axes": {
+    "atomicity": {
+      "reason": "One sentence carries three bindings - the start line's pattern, a prohibition on every OTHER checkpoint reusing that pattern, and a contrast floor - which are related facets of 'make the start line unmistakable', but the cross-checkpoint prohibition constrains different objects and would stand as its own complete requirement.",
+      "score": 1,
+      "suggestion": "Split the cross-checkpoint exclusivity ('a pattern given to no other checkpoint') into a separate requirement, leaving this one to specify only the start line's own pattern and contrast."
+    },
+    "comprehensibility": {
+      "reason": "It is self-contained on the contrast mathematics thanks to the inlined WCAG 2.1 formula, but 'the uniform colour of the drivable surface' uses a definite article to presuppose that the track is rendered in a single uniform colour - a premise this requirement never establishes and the reader must import from elsewhere.",
+      "score": 1,
+      "suggestion": "State the premise inside this requirement (e.g. 'against the drivable surface colour sampled adjacent to the band') or add the qualifying condition, so it stands without borrowing a sibling need's assumption."
+    },
+    "feasibility": {
+      "reason": "Drawing a two-colour band whose colours each clear a 3.0:1 luminance ratio against one track colour is routine for any renderer (e.g. white and black against a mid-grey track both clear the floor) and it contradicts nothing else stated.",
+      "score": 2
+    },
+    "parent_fit": {
+      "reason": "It substantively delivers the start-line share of US_ARCADE_PRESENTATION's 'plainly distinct' obligation, fixing both a pattern no other checkpoint carries and a measured contrast floor against the drivable surface.",
+      "score": 2
+    },
+    "unambiguity": {
+      "reason": "The core start-line obligation has one reading, but 'a pattern given to no other checkpoint' reads either as forbidding any two-colour alternating band on other checkpoints or only this specific colour pair, and the title's 'chequered' (a two-dimensional checkerboard) does not match the body's one-dimensional 'band of two alternating uniform colours'.",
+      "score": 1,
+      "suggestion": "State whether the exclusivity binds the pattern type or the specific colour pair, and reconcile the title's 'chequered' with the body's alternating-band description so both name the same visual."
+    },
+    "verifiability": {
+      "reason": "The 3.0:1 floor against the track is precisely testable via the inlined WCAG 2.1 formula, but no threshold is set for the contrast BETWEEN the two alternating colours and no band dimension or alternation count is given, so a build using two near-identical colours could pass every stated check while showing no perceptible pattern.",
+      "score": 1,
+      "suggestion": "Add a minimum contrast ratio between the two alternating colours themselves, and state the band's geometry (stripe width and a minimum number of alternations across the track), so the 'alternating' appearance is guaranteed by measurement rather than by assumption."
+    }
+  },
+  "criteria": "requirement",
+  "criteria_fingerprint": "941b3ec6f6e1c2e4311154b93f3652b2180f8965a70193734339da329202a428",
+  "model": "claude-opus-5",
+  "need": "REQ_START_LINE_DISTINCT",
+  "reviewed_fingerprint": "ebd35b211e8ec3b5d0e531151afae993b045281c1d70153c85e4c8dc7a8f19c1",
+  "schema": 2,
+  "summary": "Start-line rendering requirement with a genuinely measurable WCAG contrast floor, but it bundles a cross-checkpoint exclusivity constraint, leaves the contrast between the two alternating colours and the band geometry unspecified, and presupposes a uniform track colour it never states."
+}

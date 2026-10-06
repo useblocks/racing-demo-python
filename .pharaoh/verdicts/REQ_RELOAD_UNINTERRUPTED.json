@@ -1,0 +1,38 @@
+{
+  "agent": "claude-code",
+  "axes": {
+    "atomicity": {
+      "reason": "One shall-clause with one verb and one trigger: the four named state fields are the scope of a single state-preservation obligation, not independent requirements bundled together.",
+      "score": 2
+    },
+    "comprehensibility": {
+      "reason": "The body stands on its own: position, orientation, credited lap count and next expected checkpoint index are project-domain terms readable without adjacent requirements, and the trigger condition is stated inline.",
+      "score": 2
+    },
+    "feasibility": {
+      "reason": "Re-applying tuning parameters without reinitialising race state is routine with known technology and contradicts nothing else stated in the need or its parent.",
+      "score": 2
+    },
+    "parent_fit": {
+      "reason": "US_TUNE_HANDLING requires a handling change to take effect while a race is still being played; leaving car position, orientation, credited lap count and next expected checkpoint index untouched when the edited setting is applied is the distinct, substantive condition that makes 'while a race is still being played' actually hold.",
+      "score": 2
+    },
+    "unambiguity": {
+      "reason": "The core intent (do not reset progress) is clear, but 'leave ... at the values they held immediately before' also reads as freezing those values rather than continuing from them, and 'an edited setting' does not bound which settings are in scope (a track or car-count change would make position preservation meaningless).",
+      "score": 1,
+      "suggestion": "Rephrase as continuity rather than equality ('shall continue the race from the state it held ...') and name the setting class the obligation applies to, e.g. 'an edited handling setting'."
+    },
+    "verifiability": {
+      "reason": "Lap count and checkpoint index are discrete and exactly comparable, but the requirement fixes no sampling instant and no tolerance for the continuously-changing position and orientation of a moving car, so exact equality 'immediately before' is not a test condition an implementer could unambiguously pass or fail.",
+      "score": 1,
+      "suggestion": "State the sampling boundary and tolerance explicitly, e.g. 'the values held at the start of the simulation tick in which the edited setting is applied, exactly for lap count and checkpoint index and within <N> units / <N> degrees for position and orientation'."
+    }
+  },
+  "criteria": "requirement",
+  "criteria_fingerprint": "941b3ec6f6e1c2e4311154b93f3652b2180f8965a70193734339da329202a428",
+  "model": "claude-opus-5",
+  "need": "REQ_RELOAD_UNINTERRUPTED",
+  "reviewed_fingerprint": "08c9c8ab651a5f2917ab0e4c6712478b67fca16dd12e93753464a74a8fff910b",
+  "schema": 2,
+  "summary": "Preserving race state across a mid-race setting application is a genuine, feasible, single obligation derived from the presenter user story, but the sampling instant and tolerance for the continuous position/orientation values are unspecified, and the scope of 'an edited setting' plus the title's 'all race progress' versus the body's four enumerated fields leaves the boundary underspecified."
+}

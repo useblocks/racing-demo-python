@@ -1,0 +1,38 @@
+{
+  "agent": "claude-code",
+  "axes": {
+    "atomicity": {
+      "reason": "One obligation only: keep centre distance at or above the sum of the body radii; there is no 'and' conjoining a second independent requirement and no clause that could stand alone.",
+      "score": 2
+    },
+    "comprehensibility": {
+      "reason": "The single sentence carries its own obligation, quantity and evaluation point; 'simulation step' and 'body radius' are domain terms the pack guidance says to assume are defined project-wide, and no forward reference or abbreviation is relied on.",
+      "score": 2
+    },
+    "feasibility": {
+      "reason": "Maintaining a minimum centre separation between two circular bodies each step is routine collision resolution with well-known technology, and nothing in the requirement contradicts its parent or any other stated need.",
+      "score": 2
+    },
+    "parent_fit": {
+      "reason": "The parent US_HEAD_TO_HEAD asks for simultaneous two-player driving on one shared screen on equal terms; car-to-car non-overlap is a derived consequence of two cars sharing a world rather than a part of that stated obligation, so the engagement is tangential.",
+      "score": 1,
+      "suggestion": "State in the body why separation serves the parent, e.g. that the two cars must contend for the same track space for a head-to-head race to be meaningful, or re-trace this requirement to a parent that actually obliges physical car interaction."
+    },
+    "unambiguity": {
+      "reason": "The title claims neither car ever 'occupies the space of the other', while the body only constrains step boundaries using circular body radii, so a reader can take the obligation as either a continuous no-overlap invariant or a per-step-end check, and 'body radius' presumes a circular collision volume that is never stated.",
+      "score": 1,
+      "suggestion": "Align title and body on one reading: say explicitly that the cars are modelled as circles with a defined body radius and that the constraint is evaluated only at simulation step boundaries (so intra-step interpenetration is out of scope), or strengthen the body to the continuous invariant the title implies."
+    },
+    "verifiability": {
+      "reason": "The success condition is a fully objective inequality (distance between body centres >= r1 + r2) with a stated observation point (end of every simulation step), so a test can assert it without subjective judgement.",
+      "score": 2
+    }
+  },
+  "criteria": "requirement",
+  "criteria_fingerprint": "941b3ec6f6e1c2e4311154b93f3652b2180f8965a70193734339da329202a428",
+  "model": "claude-opus-5",
+  "need": "REQ_CAR_CONTACT",
+  "reviewed_fingerprint": "b7aa86899b732a372595b1068083ece7a244f0e7aeb9e34d31174b719e960018",
+  "schema": 2,
+  "summary": "A crisp, single-obligation separation constraint that is concretely testable, but it engages the head-to-head parent story only by derivation, and its title promises a stronger no-overlap invariant than the end-of-step circular-radius check the body actually states."
+}

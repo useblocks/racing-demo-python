@@ -1,0 +1,240 @@
+"$schema" = "https://ubcode.useblocks.com/ubproject.schema.json"
+
+[project]
+name = "topdown-racing-showcase-python"
+version = "0.1.0"
+
+[source]
+# Skip framework-internal directories so they are not parsed as needs. `.venv`
+# is where uv installs the dependencies, and some of them ship `.rst` files.
+extend_exclude = [".specify", ".venv"]
+
+[needs]
+id_required = true
+id_regex = "^[A-Z]+_[A-Z][A-Z0-9_]*$"
+
+[[needs.types]]
+directive = "user_story"
+title = "User Story"
+prefix = "US_"
+
+[[needs.types]]
+directive = "req"
+title = "Requirement"
+prefix = "REQ_"
+
+# The implementation-arm need: an implementation element authored as a real need via
+# a one-line codelinks marker in production source. It `implements` the `req` it
+# realises, and the `code` stage's trace edge counts that incoming `implements_back`
+# for coverage.
+[[needs.types]]
+directive = "impl"
+title = "Implementation"
+prefix = "IMPL_"
+
+# The verification-arm need: a test case authored as a real need via a one-line
+# codelinks marker in test source. It `verifies` the `req` it covers, and the
+# `tests` stage's trace edge counts that incoming `verifies_back` for coverage.
+[[needs.types]]
+directive = "test"
+title = "Test"
+prefix = "TEST_"
+
+# --- LINKS ---
+# Declare every link the [workflow] trace edges reference here.
+
+[needs.links.traces_to]
+incoming = "traces_from"
+outgoing = "traces_to"
+
+# The implementation link: an `impl` need's outgoing `implements` points at the `req`
+# it realises; the req's incoming `implements_back` is what the `code` stage's trace
+# edge counts. Declared here so `ubc build` emits the field and the one-line marker's
+# `implements` list-field resolves to a real link (an undeclared link is silently
+# ignored at runtime).
+[needs.links.implements]
+incoming = "implements_back"
+outgoing = "implements"
+
+# The verification link: a `test` need's outgoing `verifies` points at the `req`
+# it covers; the req's incoming `verifies_back` is what the `tests` stage's trace
+# edge counts. Declared here so `ubc build` emits the field and the one-line marker's
+# `verifies` list-field resolves to a real link (an undeclared link is silently
+# ignored at runtime).
+[needs.links.verifies]
+incoming = "verifies_back"
+outgoing = "verifies"
+
+# --- CODELINKS (consumed by `ubc build`) ---
+# Two projects, one per arm of the V. Each scans a Python source tree for
+# ONE-LINE need markers in `#` comments and materialises a real need from each.
+# `comment_type = "python"` makes codelinks discover the `.py` files and read
+# their `#` comments.
+[codelinks]
+set_local_url = true
+
+# The implementation-arm project. `get_oneline_needs = true` materialises an `impl`
+# need from each one-line marker in the production source; `get_need_id_refs` and
+# `get_rst` stay off because this project's job is authoring `impl` needs, not
+# back-attaching ref URLs or extracting RST blocks.
+[codelinks.projects.code.source_discover]
+src_dir = "src"
+comment_type = "python"
+
+[codelinks.projects.code.analyse]
+get_oneline_needs = true
+get_need_id_refs = false
+get_rst = false
+
+# The one-line marker grammar: `# @need:<title>, <IMPL_ID>, impl, [<REQ_ID>]`. The
+# fourth field is NAMED `implements` (a `list[str]` link) so the materialised `impl`
+# need carries an outgoing `implements` link — the link the `code` stage's trace edge
+# counts. `implements` is declared in `[needs.links]` above, so it resolves to a real
+# link instead of being silently dropped.
+[codelinks.projects.code.analyse.oneline_comment_style]
+# A specific prefix rather than a bare "@", so a Python decorator mentioned in
+# a comment is never mistaken for a need marker.
+start_sequence = "@need:"
+field_split_char = ","
+needs_fields = [
+  { name = "title", type = "str" },
+  { name = "id", type = "str" },
+  { name = "type", type = "str", default = "impl" },
+  { name = "implements", type = "list[str]", default = [
+  ] },
+]
+
+# The verification-arm project. `get_oneline_needs = true` materialises a `test`
+# need from each one-line marker in the test source; `get_need_id_refs` and
+# `get_rst` stay off because this project's job is authoring `test` needs, not
+# back-attaching ref URLs or extracting RST blocks.
+[codelinks.projects.tests.source_discover]
+src_dir = "tests"
+comment_type = "python"
+
+[codelinks.projects.tests.analyse]
+get_oneline_needs = true
+get_need_id_refs = false
+get_rst = false
+
+# The one-line marker grammar: `# @need:<title>, <TEST_ID>, test, [<REQ_ID>]`. The
+# fourth field is NAMED `verifies` (a `list[str]` link) so the materialised `test`
+# need carries an outgoing `verifies` link — the link the `tests` stage's trace edge
+# counts. `verifies` is declared in `[needs.links]` above, so it resolves to a real
+# link instead of being silently dropped.
+[codelinks.projects.tests.analyse.oneline_comment_style]
+start_sequence = "@need:"
+field_split_char = ","
+needs_fields = [
+  { name = "title", type = "str" },
+  { name = "id", type = "str" },
+  { name = "type", type = "str", default = "test" },
+  { name = "verifies", type = "list[str]", default = [
+  ] },
+]
+
+# --- AGENT RUNNER (consumed by `ubc agent run`) ---
+[workflow]
+orphan_exempt_types = ["user_story", "req"]
+
+# Each stage that authors a spec need also names the skill that REVIEWS it. A
+# stage with a `review_skill` is held until every need it produced carries a
+# fresh, passing verdict, so a user story or a requirement only counts as done
+# once an independent reviewer has scored it against the criteria pack wired up
+# in [quality] below.
+[[workflow.stages]]
+id = "user_stories"
+produces = "user_story"
+review_skill = "review-feat"
+
+[workflow.stages.route]
+granularity = "single"
+path = "specs/user_stories.rst"
+scope = "global"
+
+[[workflow.stages]]
+author_skill = "draft-requirement"
+authoring = "Decompose the use case into the complete set of requirements it implies — the happy path, the error and edge cases, and the relevant non-functional constraints."
+depends_on = ["user_stories"]
+id = "reqs"
+produces = "req"
+review_skill = "review-requirement"
+
+[workflow.stages.route]
+granularity = "single"
+path = "specs/requirements.rst"
+scope = "global"
+
+[[workflow.stages.trace]]
+direction = "both"
+link = "traces_to"
+min = 1
+up = "user_story"
+
+# --- CODE STAGE (the implementation arm) ---
+[[workflow.stages]]
+author_skill = "draft-impl"
+authoring = "Author implementation needs as one-line markers in the production source, each implementing the requirement(s) it realises, so every requirement carries an incoming implements link. Reuse ONE impl per coherent unit of production code across every requirement it realises — do NOT emit one impl per requirement. Put real production code beneath each marker."
+depends_on = ["reqs"]
+id = "code"
+produces = "impl"
+
+[workflow.stages.route]
+granularity = "global"
+path = "src"
+scope = "global"
+
+[[workflow.stages.trace]]
+direction = "both"
+link = "implements"
+min = 1
+up = "req"
+
+# --- TESTS STAGE (the verification arm) ---
+[[workflow.stages]]
+author_skill = "draft-test"
+authoring = "Author test needs as one-line markers in the test source, each verifying the requirement(s) it covers, so every requirement carries an incoming verifies link. Reuse ONE test need per coherent unit of test code across every requirement it covers — do NOT emit one test need per requirement."
+depends_on = ["code"]
+id = "tests"
+produces = "test"
+
+[workflow.stages.route]
+granularity = "global"
+path = "tests"
+scope = "global"
+
+[[workflow.stages.trace]]
+direction = "both"
+link = "verifies"
+min = 1
+up = "req"
+
+# --- QUALITY ANALYSIS (consumed by `ubc agent review-brief` / `verdict-check`) ---
+# The trace gates above check that the links EXIST. This section checks the
+# SUBSTANCE: whether each user story and requirement is well written. The rubric
+# lives as data, one criteria pack per reviewed type under `quality/`, so it can be
+# read, discussed and tuned without touching a skill.
+#
+# A reviewer scores every criterion of the pack 0, 1 or 2 and submits the scores
+# with `ubc agent verdict-submit`, which stamps two fingerprints: one of the need as
+# reviewed, one of the pack it was judged against. Edit the need or the pack and
+# the verdict reads `outdated` until it is reviewed again.
+#
+# `impl` and `test` carry no `review_skill`, so they need no pack: their quality
+# is what the test suite checks.
+[quality]
+enabled = true
+
+[quality.type_configs.req]
+criteria_file = "quality/requirement.toml"
+
+[quality.type_configs.user_story]
+criteria_file = "quality/feat.toml"
+
+# Per-criterion floors. A verdict that scores any floored criterion below its
+# floor FAILS, and the stage holds until the need is reworked and re-reviewed.
+# Deliberately gentle: only `parent_fit` is floored, so a need that does not
+# really address its parent can never pass. Raising a floor, or flooring another
+# criterion, is the quickest way to make the gate stricter.
+[quality.required]
+parent_fit = 1

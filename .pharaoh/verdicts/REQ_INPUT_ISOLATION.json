@@ -1,0 +1,38 @@
+{
+  "agent": "claude-code",
+  "axes": {
+    "atomicity": {
+      "reason": "One obligation only - inputs bound to one player must not alter the other player's car; steering and throttle are two facets of that single control-isolation duty, not independent requirements.",
+      "score": 2
+    },
+    "comprehensibility": {
+      "reason": "Reads standalone with no abbreviation or forward reference - steering, throttle, velocity and input device are plain terms, and 'a device bound to the other player' conveys the per-player binding concept without needing an adjacent requirement.",
+      "score": 2
+    },
+    "feasibility": {
+      "reason": "Per-player input routing is routine with known technology and the requirement contradicts nothing else stated in the reviewed content.",
+      "score": 2
+    },
+    "parent_fit": {
+      "reason": "US_HEAD_TO_HEAD asks that each of two people at one machine drives their own car simultaneously; keeping one player's inputs off the other's car is a distinct, substantive part of that obligation, not a tangential restatement.",
+      "score": 2
+    },
+    "unambiguity": {
+      "reason": "The core intent (no cross-wired inputs) is clear, but the body supports two different strengths - narrow routing isolation of steering and throttle versus total isolation of a car's motion from the opponent's devices - which diverge exactly on the collision and contact edge case a shared-track racer will hit.",
+      "score": 1,
+      "suggestion": "Drop or requalify the 'so that ... velocity' clause so a single strength is stated; if only input routing is meant, keep the obligation on the control values and move the velocity wording into a non-normative rationale that names the excluded indirect paths."
+    },
+    "verifiability": {
+      "reason": "The 'steering and throttle unchanged' clause is objectively assertable, but the trailing 'velocity ... is a function of that player's own devices alone' states a stronger success condition whose pass criterion is undefined when the two cars interact physically, so a tester cannot tell which condition to assert.",
+      "score": 1,
+      "suggestion": "State the pass condition once and scope it explicitly, e.g. 'While player B actuates any device bound to player B, the steering angle and throttle value of player A's car shall be identical to their values with those actuations absent', and say plainly that indirect effects such as car-to-car collision are out of scope."
+    }
+  },
+  "criteria": "requirement",
+  "criteria_fingerprint": "941b3ec6f6e1c2e4311154b93f3652b2180f8965a70193734339da329202a428",
+  "model": "claude-opus-5",
+  "need": "REQ_INPUT_ISOLATION",
+  "reviewed_fingerprint": "93276c294d7be676934c59d679a9293e2242e3f51f4546f0b2f16b1cbcd06963",
+  "schema": 2,
+  "summary": "Input isolation is a crisp, feasible, single-obligation requirement well matched to its parent user story, but its 'so that' clause overreaches into car dynamics and leaves collision-mediated influence unscoped, weakening both its test condition and its single reading."
+}

@@ -1,0 +1,38 @@
+{
+  "agent": "claude-code",
+  "axes": {
+    "atomicity": {
+      "reason": "One obligation - draw the kerb band - with width, alternation period and contrast stated as attributes of that same band rather than as separable requirements, and the trailing prose is rationale and a metric definition, not a second shall.",
+      "score": 2
+    },
+    "comprehensibility": {
+      "reason": "It is readable on its own and helpfully defines the contrast metric and its scope exclusion inline, but it presupposes as given a fact established elsewhere - that the drivable surface has a single uniform colour - which a reader must take on trust to know what the 3.0:1 floor is measured against.",
+      "score": 1,
+      "suggestion": "Name the requirement that establishes the drivable surface's uniform colour, or restate the dependency locally, e.g. 'against the single uniform colour the drivable surface is required to have'."
+    },
+    "feasibility": {
+      "reason": "Trivially implementable in a renderer, and the constraint set it actually imposes is satisfiable - verified with track luminance 0.0 and kerb luminances 0.10 and 0.40, giving ratios 3.0, 9.0 and 3.0 - while its stated reason for excluding the kerb-to-outside-ground constraint is mathematically correct, the best achievable track-to-ground ratio under that stronger set being 2.33 against a 3.0 floor.",
+      "score": 2
+    },
+    "parent_fit": {
+      "reason": "It substantively serves a distinct part of US_ARCADE_PRESENTATION's obligation that a watcher tell the drivable track from the ground beside it, by mandating a continuous edge band held at 3.0:1 against the track colour rather than merely linking to the story.",
+      "score": 2
+    },
+    "unambiguity": {
+      "reason": "The core reading is clear, but the band's placement relative to the edge is underspecified - 'along each of the two edges' admits a kerb inside the drivable surface, outside it, or straddling it, and the inside reading collides with the same sentence's appeal to 'the uniform colour of the drivable surface'.",
+      "score": 1,
+      "suggestion": "State which side of the edge the band occupies, e.g. 'a band at least five world units wide lying immediately outside each edge of the drivable surface', and say whether the band counts as part of the drivable surface for the purpose of the uniform-colour reference."
+    },
+    "verifiability": {
+      "reason": "Every condition is numeric and machine-checkable with no vague adjective: width at least five world units, alternation every twenty to forty world units of arc length, contrast at least 3.0:1, and the contrast metric itself is defined inline as the WCAG 2.1 ratio.",
+      "score": 2
+    }
+  },
+  "criteria": "requirement",
+  "criteria_fingerprint": "941b3ec6f6e1c2e4311154b93f3652b2180f8965a70193734339da329202a428",
+  "model": "claude-opus-5",
+  "need": "REQ_KERBS",
+  "reviewed_fingerprint": "abd859f94282b122682c186cec54712904b6bc2007262e21ef9cd9873b8f7b77",
+  "schema": 2,
+  "summary": "Unusually well-quantified kerb requirement (width, alternation period, contrast floor, inline WCAG metric) whose embedded impossibility argument checks out; loses marks for leaving the band's placement relative to the track edge unspecified and for presupposing a uniform drivable-surface colour established elsewhere."
+}

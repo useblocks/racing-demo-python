@@ -1,0 +1,36 @@
+{
+  "agent": "claude-code",
+  "axes": {
+    "atomicity": {
+      "reason": "Conjoins the contrast floor with the opacity constraint; the second is a consequence of the first but is separately checkable.",
+      "score": 1,
+      "suggestion": "Consider splitting the opacity clause."
+    },
+    "comprehensibility": {
+      "reason": "Self-contained, and explains why opacity is excluded rather than leaving it bare.",
+      "score": 2
+    },
+    "feasibility": {
+      "reason": "Proven satisfiable: an adaptive white/black plate reaches 4.58 across the whole cube.",
+      "score": 2
+    },
+    "parent_fit": {
+      "reason": "Delivers the parent's demand that the parts of the scene be tellable apart, for the one element whose colour the presenter controls.",
+      "score": 2
+    },
+    "unambiguity": {
+      "reason": "One reading: for every player colour, plate against text clears 4.5.",
+      "score": 2
+    },
+    "verifiability": {
+      "reason": "The 4.5 floor carries its formula inline and quantifies over a bounded colour space, so it is decidable by sweep.",
+      "score": 2
+    }
+  },
+  "criteria": "requirement",
+  "criteria_fingerprint": "941b3ec6f6e1c2e4311154b93f3652b2180f8965a70193734339da329202a428",
+  "model": "claude-opus-5",
+  "need": "REQ_PANEL_PLATE",
+  "reviewed_fingerprint": "9a27084a64ef119e5da0f20d046dc0f7b77795b2d7500f32f32fc607a6e5c25e",
+  "schema": 2
+}

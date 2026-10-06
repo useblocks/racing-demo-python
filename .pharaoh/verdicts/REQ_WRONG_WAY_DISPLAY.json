@@ -1,0 +1,38 @@
+{
+  "agent": "claude-code",
+  "axes": {
+    "atomicity": {
+      "reason": "One shall-clause with one obligation - show the wrong-way warning - where naming the player and the display interval are qualifiers of that single obligation, not separable requirements.",
+      "score": 2
+    },
+    "comprehensibility": {
+      "reason": "A single self-contained sentence using plain racing-domain wording with no abbreviations or forward references; a reader needs nothing else to understand what is being asked.",
+      "score": 2
+    },
+    "feasibility": {
+      "reason": "An on-screen warning driven by an existing per-player classification is routine game-HUD work with known technology, and it contradicts nothing else stated.",
+      "score": 2
+    },
+    "parent_fit": {
+      "reason": "US_WRONG_WAY_ALERT asks that a wrong-way player be told at once, and this requirement substantively delivers that arm by obliging an on-screen warning that starts at the moment of classification.",
+      "score": 2
+    },
+    "unambiguity": {
+      "reason": "Core reading is clear, but names which player is underspecified (display name, player number, or on-screen kart marker all satisfy it) and from-until leaves open whether the interval is the exact display window or merely a minimum.",
+      "score": 1,
+      "suggestion": "State the identifier explicitly (e.g. the player display name shown in the HUD) and say the warning is shown if and only if the player is classified as travelling the wrong way, so the interval is closed on both ends."
+    },
+    "verifiability": {
+      "reason": "Directionally testable, but no latency or tolerance is given for how soon after classification the warning must appear or disappear, and no acceptance criteria define what counts as travelling the wrong way, so a tester must supply both.",
+      "score": 1,
+      "suggestion": "Bound the transitions measurably, e.g. the warning shall appear within 100 ms (or one rendered frame) of the player being classified as travelling the wrong way and be removed within the same bound after the classification ends, and cite the need that defines the wrong-way classification."
+    }
+  },
+  "criteria": "requirement",
+  "criteria_fingerprint": "941b3ec6f6e1c2e4311154b93f3652b2180f8965a70193734339da329202a428",
+  "model": "claude-opus-5",
+  "need": "REQ_WRONG_WAY_DISPLAY",
+  "reviewed_fingerprint": "3483bf79b322b5cb347cd12ed63bd8b79f2b8dc6ace697f08663fd424684f9a1",
+  "schema": 2,
+  "summary": "Sound, atomic display requirement that clearly serves the parent user story, weakened by an absent latency tolerance and an unspecified player identifier."
+}

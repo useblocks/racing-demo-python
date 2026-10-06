@@ -1,0 +1,39 @@
+{
+  "agent": "claude-code",
+  "axes": {
+    "atomicity": {
+      "reason": "One obligation with one action (set the next-expected-checkpoint index to zero); the two clauses are trigger conditions on that single action, not independently standing requirements.",
+      "score": 2
+    },
+    "comprehensibility": {
+      "reason": "No abbreviations or forward references, but the reader must infer that the body 'gate' denotes the title 'checkpoint' and that the index is zero-based so that zero means the first checkpoint rather than a no-progress sentinel.",
+      "score": 1,
+      "suggestion": "Use one term consistently (checkpoint or gate) and state the meaning of zero, e.g. 'reset to zero, meaning the first checkpoint of the lap is again the next expected one'."
+    },
+    "feasibility": {
+      "reason": "Detecting a directional crossing of a gate volume and resetting an integer index is routine with standard game-engine trigger and velocity primitives, and nothing in the one linked need contradicts it.",
+      "score": 2
+    },
+    "parent_fit": {
+      "reason": "US_FAIR_LAPS explicitly names 'turning back and forth over the same line' as the exploit to prevent, and this requirement substantively engages that distinct part by invalidating checkpoint progress on a backward re-entry of a cleared gate.",
+      "score": 2
+    },
+    "unambiguity": {
+      "reason": "The core meaning is single-valued, but 'enters a gate' leaves it open whether touching the gate trigger volume suffices or the player must pass through it, and a player who backs over a gate cleared on a previous lap rather than the current one falls outside the stated condition with no behaviour given.",
+      "score": 1,
+      "suggestion": "Replace 'enters' with the exact crossing event (e.g. passes through the gate plane) and state explicitly what happens on a backward crossing of a gate not yet cleared in the current lap."
+    },
+    "verifiability": {
+      "reason": "The outcome (index equals zero) is concretely checkable, but 'direction of travel opposes the track forward direction' carries no threshold, so a test author must invent the cut-off angle that separates an opposing crossing from a steep sideways one.",
+      "score": 1,
+      "suggestion": "State the measurable criterion, e.g. the reset applies when the dot product of the player velocity and the gate forward normal is negative (equivalently, the crossing angle exceeds 90 degrees), and say how velocity is sampled at the crossing."
+    }
+  },
+  "criteria": "requirement",
+  "criteria_fingerprint": "941b3ec6f6e1c2e4311154b93f3652b2180f8965a70193734339da329202a428",
+  "model": "claude-opus-5",
+  "need": "REQ_BACKWARD_CROSSING",
+  "reviewed_fingerprint": "ed792501f0d95f2d9bfe1f4026ce92f68564038605e7f8fdc93de052ac18ed4c",
+  "schema": 2,
+  "summary": "Addresses the parent's backward-crossing exploit with a single feasible obligation, but leaves the 'opposes the forward direction' threshold, the gate-entry trigger, and the gate/checkpoint vocabulary underspecified."
+}

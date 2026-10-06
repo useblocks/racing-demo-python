@@ -1,0 +1,40 @@
+{
+  "agent": "claude-code",
+  "axes": {
+    "atomicity": {
+      "reason": "Centred on one obligation (draw the mark) but bundles several facets: placement and duration, shape geometry, proportions, colour, a contrast floor, and a closing non-collision clause ('takes no part in collision and no car is ever obstructed by it'). That clause is a physics-side obligation distinct from rendering, and judging by their titles none of the three linked tests (contrast, fits, geometry) covers it.",
+      "score": 1,
+      "suggestion": "Move the non-collision sentence into its own requirement, or drop it as already implied by REQ_TRACK_CONFINEMENT (no car reaches the circuit interior). Keep this requirement to drawing the mark."
+    },
+    "comprehensibility": {
+      "reason": "Shape and placement read clearly on their own, but the requirement leans on context held elsewhere. The value of 'the brand lime' exists only in REQ_BRAND_PALETTE. 'Contrast ratio' is left undefined here, although the sibling presentation requirements spell out the WCAG 2.1 formula. 'The published useblocks mark' is an external reference with no locator.",
+      "score": 1,
+      "suggestion": "Inline the lime's sRGB value and the WCAG 2.1 contrast definition as the sibling requirements do, and say where the published mark can be found."
+    },
+    "feasibility": {
+      "reason": "Drawing a static, non-colliding polygon on the infield is routine. The lime is about 15.1:1 against the ink, and any ground with relative luminance roughly 0.135 to 0.261 clears 3.0:1 against both. This is the same lime-versus-ground floor REQ_SURFACE_CONTRAST already sets for the boundary, and REQ_OVERLAY_BLACK explicitly anticipates messages drawn over the mark. No contradiction found.",
+      "score": 2
+    },
+    "parent_fit": {
+      "reason": "The parent wants the game to carry the useblocks mark so watchers connect the screen with the company. This requirement obliges the mark to be drawn on the infield for the whole of every race and to stay visible (3.0:1 floor), which substantively delivers the mark half of that obligation.",
+      "score": 2
+    },
+    "unambiguity": {
+      "reason": "Mostly one reading, but 'the brand lime' is unqualified. The parent separates the ubCode colours from the useblocks mark, so the phrase can be read as the ubCode lime fixed by REQ_BRAND_PALETTE or as a useblocks brand lime, and the two need not be the same value. The core obligation is unchanged either way.",
+      "score": 1,
+      "suggestion": "Write 'the ubCode brand lime, sRGB (0.894, 1.000, 0.243)' (or name REQ_BRAND_PALETTE's lime explicitly) instead of 'the brand lime'."
+    },
+    "verifiability": {
+      "reason": "Placement, the four-block pinwheel topology, corner-only contact, half-turn symmetry and the 3.0:1 floor are all checkable. But 'in the proportions of the published useblocks mark' gives no ratios, slant angle, tolerance or identified source asset, and no minimum size is set. A tester therefore cannot confirm shape fidelity, or that the mark is large enough to be recognised, without a subjective comparison.",
+      "score": 1,
+      "suggestion": "State the proportions numerically (block length to width, offset, slant angle) with a tolerance, or cite a specific versioned mark asset. Add a minimum size, e.g. a fraction of the infield's inscribed width, so a mark too small to read cannot pass."
+    }
+  },
+  "criteria": "requirement",
+  "criteria_fingerprint": "941b3ec6f6e1c2e4311154b93f3652b2180f8965a70193734339da329202a428",
+  "model": "claude-opus-5-5",
+  "need": "REQ_BRAND_LOGO",
+  "reviewed_fingerprint": "8850fa00266dfc3384bd50679332e6f2bce8f4d2a88c6ae7f516779f0e421dbb",
+  "schema": 2,
+  "summary": "Delivers the mark half of US_BRAND_PRESENCE with a precise topological description and a measurable contrast floor. It loses points because the proportions are delegated to an unlocated external asset with no tolerance or minimum size, 'the brand lime' is unqualified and its value is not stated here, and a separate non-collision clause is bundled in."
+}

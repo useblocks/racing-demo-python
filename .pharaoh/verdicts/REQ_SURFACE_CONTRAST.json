@@ -1,0 +1,39 @@
+{
+  "agent": "claude-code",
+  "axes": {
+    "atomicity": {
+      "reason": "It bundles three facets - per-region colour uniformity, the existence of a boundary ('this requirement is what obliges it to exist') and the three pairwise contrast floors - which are related (uniformity and a drawn boundary are preconditions for measuring the contrast) but the existence obligation is separable enough to stand alone.",
+      "score": 1,
+      "suggestion": "Split the boundary's existence into its own requirement (e.g. 'a boundary shall be drawn along the full edge between the drivable surface and the ground'), and let this one state only the contrast floor over the three uniform base colours."
+    },
+    "comprehensibility": {
+      "reason": "It is self-contained: it defines 'base colour of a region', names WCAG 2.1 and spells the ratio formula inline, and enumerates the overlays it excludes, so a reader needs no adjacent requirement to understand it.",
+      "score": 2
+    },
+    "feasibility": {
+      "reason": "Three mutually 3.0:1 colours are achievable within the 1:1-21:1 WCAG range (the darkest-to-lightest chain needs only about 9:1 end to end), so it is implementable with ordinary rendering and contradicts nothing else stated, though it does consume most of the available luminance span and leaves the palette little artistic freedom.",
+      "score": 2
+    },
+    "parent_fit": {
+      "reason": "US_ARCADE_PRESENTATION asks that the drivable track and the ground beside it be plainly distinct to a watcher, and this requirement substantively delivers that distinctness as a measurable pairwise contrast floor over road, ground and boundary.",
+      "score": 2
+    },
+    "unambiguity": {
+      "reason": "The contrast obligation has one reading, but the term slips between 'one single uniform base colour' for the drivable surface and 'one single uniform colour' for the ground and boundary, and 'The boundary is drawn' is asserted in indicative rather than shall-voice, leaving its normative force to be inferred from the following clause.",
+      "score": 1,
+      "suggestion": "Use 'base colour' uniformly for all three regions and restate the boundary clause normatively ('the game shall draw a boundary between them'), so no reader has to infer which sentences are obligations."
+    },
+    "verifiability": {
+      "reason": "The 3.0:1 threshold and the WCAG 2.1 ratio formula make the colour-pair check fully mechanical, but the boundary obligation this requirement also carries fixes no measurable extent - no width, continuity or coverage - so a one-pixel mark at a single point would satisfy 'the boundary is drawn'.",
+      "score": 1,
+      "suggestion": "State a measurable acceptance condition for the boundary itself (minimum rendered width in world units or pixels, and that it runs continuously along the entire road/ground interface), so a test can fail a degenerate boundary."
+    }
+  },
+  "criteria": "requirement",
+  "criteria_fingerprint": "941b3ec6f6e1c2e4311154b93f3652b2180f8965a70193734339da329202a428",
+  "model": "claude-opus-5",
+  "need": "REQ_SURFACE_CONTRAST",
+  "reviewed_fingerprint": "63c767343990103ac8c3f8e98bda6f7e28aa1059f8ab8a53aee1c7cae5eff66b",
+  "schema": 2,
+  "summary": "Sound, well-defined contrast floor with an inline WCAG formula and an explicit base-colour/overlay carve-out, weakened by bundling the boundary's existence into a contrast requirement without specifying anything measurable about that boundary."
+}

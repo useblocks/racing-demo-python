@@ -1,0 +1,38 @@
+{
+  "agent": "claude-code",
+  "axes": {
+    "atomicity": {
+      "reason": "'And' joins two separately complete obligations: the drivable surface takes the ink, and the boundary takes the lime. Either clause stands as a full requirement without the other, and each can ship and be tested on its own. The graph already implements them as two separate elements (IMPL_BRAND_INK, IMPL_BRAND_LIME). A shared branding intent does not make them one obligation. Scored fail-closed between 0 and 1.",
+      "score": 0,
+      "suggestion": "Split into two requirements tracing to US_BRAND_PRESENCE: one fixing the drivable surface's base colour to the ubCode ink, and one fixing the boundary to the ubCode lime. The 'not free to drift' and 'contrast floors still bind' sentences can go into both as rationale."
+    },
+    "comprehensibility": {
+      "reason": "Self-contained: it names both regions, gives each colour's exact sRGB value and says where the values come from. The reference to other presentation requirements is a non-binding clarification that needs no lookup to understand.",
+      "score": 2
+    },
+    "feasibility": {
+      "reason": "Assigning two fixed colours is trivial, and the values fit every sibling floor. Lime against ink is about 15.1:1, above REQ_SURFACE_CONTRAST's 3.0:1. A ground with relative luminance roughly 0.135 to 0.261 clears 3.0:1 against both. The kerb, start-line and car-border floors measured against the ink are all satisfiable. No contradiction with another stated requirement found.",
+      "score": 2
+    },
+    "parent_fit": {
+      "reason": "The parent asks for the game to carry the ubCode colours. This requirement puts the exact published ubCode ink and lime on the two most visible circuit regions (drivable surface and boundary), which substantively delivers the colour half of the story.",
+      "score": 2
+    },
+    "unambiguity": {
+      "reason": "The values and regions are clear, but 'give the drivable surface the ubCode brand ink' does not say it means the base colour. Kerbs, lane lips, chevrons and the start line are required to be drawn over the road in other colours, so a reader could take it to cover the whole visible road. REQ_SURFACE_CONTRAST supplies the base-colour notion, so the core meaning survives.",
+      "score": 1,
+      "suggestion": "Say 'the base colour of the drivable surface (the colour it carries where nothing is drawn over it)' to match the term REQ_SURFACE_CONTRAST defines."
+    },
+    "verifiability": {
+      "reason": "Both colours are given as exact sRGB triples for named regions, so a test can compare the assigned colours without subjective judgement. The closing sentences add no untestable obligation.",
+      "score": 2
+    }
+  },
+  "criteria": "requirement",
+  "criteria_fingerprint": "941b3ec6f6e1c2e4311154b93f3652b2180f8965a70193734339da329202a428",
+  "model": "claude-opus-5-5",
+  "need": "REQ_BRAND_PALETTE",
+  "reviewed_fingerprint": "c6afb11d86ae60720dbd2cdf6e558241345b1599146826061c88b11134794ba1",
+  "schema": 2,
+  "summary": "Precise, testable and feasible: exact sRGB values for two named regions, consistent with every sibling contrast floor. The main defect is atomicity, because it bundles two independently complete colour assignments, and it does not say that the surface colour means the base colour."
+}

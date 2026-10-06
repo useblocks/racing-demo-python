@@ -1,0 +1,42 @@
+{
+  "agent": "claude-code",
+  "axes": {
+    "atomicity": {
+      "reason": "One verb phrase ('enter the start of a fresh race') but two orthogonal scope aspects ride on it - which actor/device may issue the request, and which four states it must work from - each independently removable and independently implementable.",
+      "score": 1,
+      "suggestion": "Keep the state-coverage obligation here and split the input-binding obligation ('a restart request shall be issuable from each player's own device') into its own requirement, so each can be traced and tested separately."
+    },
+    "comprehensibility": {
+      "reason": "One plain sentence with no abbreviation and no forward reference; the state names and the per-player device notion are project domain terms the pack guidance says to assume are defined elsewhere.",
+      "score": 2,
+      "suggestion": ""
+    },
+    "feasibility": {
+      "reason": "A transition to race-start from any of four states on an input event is ordinary state-machine work with known technology, pushes against no performance or cost constraint, and contradicts nothing it states.",
+      "score": 2,
+      "suggestion": ""
+    },
+    "parent_fit": {
+      "reason": "It substantively delivers the parent story's core ask - abandoning whatever is on screen to reach a fresh race - and echoes 'using the controls I am already holding' via 'either player's own devices', rather than merely linking to it.",
+      "score": 2,
+      "suggestion": "The parent also demands the restart happen 'at once' and 'without stepping through a menu'; as written nothing here forbids an intervening confirmation prompt, so state that the transition takes effect on the request itself with no intermediate confirmation."
+    },
+    "unambiguity": {
+      "reason": "The core reading is stable, but 'a fresh race' does not say which race is started when the request comes from the menu state (with what track/settings), and the requirement never says whether one player's request unilaterally aborts the other player's race or needs both.",
+      "score": 1,
+      "suggestion": "State explicitly that a single request from either player restarts the shared race for both, and define which configuration a race started from the menu state uses; also reconcile the title's open-ended 'whatever is on screen' with the body's closed list of exactly four states."
+    },
+    "verifiability": {
+      "reason": "The four named states give a usable test matrix and 'the start of a fresh race' is an observable end state, but the trigger is undefined (no control, input or gesture is named for a 'restart request') and 'fresh' never says what must be reset, so a tester must invent both the stimulus and the pass condition.",
+      "score": 1,
+      "suggestion": "Name the concrete stimulus (which control on a player device, and whether a hold/duration is required) and enumerate the observable post-conditions of 'fresh' - e.g. lap counter zeroed, positions returned to the grid, race timer reset - so the test needs no invention."
+    }
+  },
+  "criteria": "requirement",
+  "criteria_fingerprint": "941b3ec6f6e1c2e4311154b93f3652b2180f8965a70193734339da329202a428",
+  "model": "claude-opus-5",
+  "need": "REQ_RESTART_CLEARS",
+  "reviewed_fingerprint": "d21037d94ab516ec524e683be34e90fd30df562c49ccee897c8cc7aeddf25305",
+  "schema": 2,
+  "summary": "Restart-from-any-state requirement engages its parent story's core ask clearly, but bundles two orthogonal trigger dimensions and leaves the restart trigger and the scope of 'fresh' undefined."
+}

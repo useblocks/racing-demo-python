@@ -1,0 +1,40 @@
+{
+  "agent": "claude-code",
+  "axes": {
+    "atomicity": {
+      "reason": "It bundles the minimum-length obligation with a containment obligation ('nowhere extending beyond the body's own outline') that would stand alone as its own complete requirement, though both are facets of the same marker geometry.",
+      "score": 1,
+      "suggestion": "Split the outline-containment constraint into its own requirement and keep this need to the single 1/3 minimum-length obligation."
+    },
+    "comprehensibility": {
+      "reason": "'The forward marker' is introduced with a definite article and no description, so a reader must go elsewhere to learn which visual element is being sized.",
+      "score": 1,
+      "suggestion": "Name what the forward marker is in one clause (e.g. 'the marker drawn at the front of the body to indicate heading') so the requirement stands on its own."
+    },
+    "feasibility": {
+      "reason": "A marker sized as a proportion of the body and contained within its outline is implementable at any body size with ordinary rendering and contradicts nothing else stated.",
+      "score": 2
+    },
+    "parent_fit": {
+      "reason": "It constrains the size of the forward marker, a distinct and necessary part of the parent user story's at-a-glance orientation legibility, rather than merely carrying the link.",
+      "score": 2
+    },
+    "unambiguity": {
+      "reason": "The core 1/3 floor has one reading, but 'nowhere extending beyond the body's own outline' can be read either as an independent prohibition on overhang or as a qualifier that only the in-outline portion counts toward the span, and those two readings permit different implementations.",
+      "score": 1,
+      "suggestion": "Restate the containment clause as a standalone prohibition in its own sentence, or say explicitly that only the portion inside the outline counts toward the measured span."
+    },
+    "verifiability": {
+      "reason": "The 1/3 ratio and its reference dimension are concrete, but 'span' is left undefined for a marker made of disjoint parts (bounding extent versus summed length), so the measurement procedure is not fully pinned down.",
+      "score": 1,
+      "suggestion": "Define span as the length of the marker's projection onto the long axis (its bounding extent), and state whether it is measured on the body geometry or on the rendered output."
+    }
+  },
+  "criteria": "requirement",
+  "criteria_fingerprint": "941b3ec6f6e1c2e4311154b93f3652b2180f8965a70193734339da329202a428",
+  "model": "claude-opus-5",
+  "need": "REQ_NOSE_LEGIBLE",
+  "reviewed_fingerprint": "1a039c240a3fa3511d7bc67d574803157d43320afc4189c82ee4bf1cc038eaab",
+  "schema": 2,
+  "summary": "Quantified and feasible minimum-size rule for the forward marker, but it smuggles a second containment obligation into the measurement clause, leaves 'span' undefined for a multi-part marker, and never says what the forward marker is."
+}

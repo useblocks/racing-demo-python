@@ -1,0 +1,39 @@
+{
+  "agent": "claude-code",
+  "axes": {
+    "atomicity": {
+      "reason": "One 'and shall' conjoins two clauses - advance on the expected gate, hold on any other gate - which are the positive and negative faces of the same index-update rule rather than fully independent obligations.",
+      "score": 1,
+      "suggestion": "State the single obligation positively and exclusively, e.g. 'The game shall advance a player's next-expected-checkpoint index by one if and only if that player enters the gate carrying that index', so the hold-on-other-gates case follows from the rule instead of being a second shall-clause."
+    },
+    "comprehensibility": {
+      "reason": "Self-contained: the clause itself establishes that gates carry indices and that the player holds a next-expected index, with no undefined abbreviation or forward reference.",
+      "score": 2
+    },
+    "feasibility": {
+      "reason": "A gate trigger plus an integer comparison and increment is trivially implementable with known technology and contradicts nothing else stated.",
+      "score": 2
+    },
+    "parent_fit": {
+      "reason": "Sequential-only index advancement is precisely the mechanism that stops a player crediting progress by cutting across the middle or oscillating over one line, so it substantively addresses a distinct part of US_FAIR_LAPS' obligation rather than merely linking to it.",
+      "score": 2
+    },
+    "unambiguity": {
+      "reason": "The core reading is single-valued, but 'enters' is undefined as to direction, so a player reversing backwards through the expected gate can be read as either advancing the index or not.",
+      "score": 1,
+      "suggestion": "Define the triggering event precisely, e.g. 'crosses the gate plane in the track's forward direction', so backwards and grazing crossings have exactly one prescribed outcome."
+    },
+    "verifiability": {
+      "reason": "The pass/fail condition is directionally testable by asserting the index after a gate entry, but the behaviour of 'advance by one' at the final checkpoint (wrap to zero, clamp, or lap completion) is an unspecified condition a test author would have to invent.",
+      "score": 1,
+      "suggestion": "Name the index domain and its terminal behaviour explicitly - e.g. advancement is modulo the number of checkpoints on the track, or the transition past the last checkpoint is delegated to the named lap-credit requirement - so the last-gate case has one testable expected value."
+    }
+  },
+  "criteria": "requirement",
+  "criteria_fingerprint": "941b3ec6f6e1c2e4311154b93f3652b2180f8965a70193734339da329202a428",
+  "model": "claude-opus-5",
+  "need": "REQ_CHECKPOINT_SEQUENCE",
+  "reviewed_fingerprint": "8d8e05b2f759a2594d6128c29a6f6fdbe8ff590501e94eda084a46aa6742161a",
+  "schema": 2,
+  "summary": "Sound sequential-checkpoint rule that squarely serves the fair-lap parent, but it conjoins the positive and negative index-update cases in one shall and leaves the last-checkpoint wrap and the entry direction unspecified."
+}

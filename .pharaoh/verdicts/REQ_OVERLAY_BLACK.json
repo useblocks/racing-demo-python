@@ -1,0 +1,37 @@
+{
+  "agent": "claude-code",
+  "axes": {
+    "atomicity": {
+      "reason": "One obligation — text and plate held apart by contrast — plus a second constraint that the plate be the darker of the two. The second narrows the first rather than standing alone, but it is still a separable clause.",
+      "score": 1,
+      "suggestion": "If strict atomicity matters, split the polarity clause into its own requirement so the contrast floor and the dark-plate choice can be changed independently."
+    },
+    "comprehensibility": {
+      "reason": "Self-contained on its obligation, but the closing rationale refers to 'the mark on the ground', which is defined by REQ_BRAND_LOGO further down the document — a reader meeting this requirement first has to hold that term open.",
+      "score": 1,
+      "suggestion": "Name REQ_BRAND_LOGO explicitly in the rationale clause, or move the brand requirements above this one so the term is introduced before it is used."
+    },
+    "feasibility": {
+      "reason": "Implemented and measured: a brand-ink plate at 0.95 opacity carries its lime text at 8.75 to 1 worst case over every scene colour, clearing the 7.0 floor, and contradicts nothing else stated.",
+      "score": 2
+    },
+    "parent_fit": {
+      "reason": "US_ROUND_PROMPTS asks that the screen itself tell a player how to begin and who won; this requirement is what makes those messages readable at all, which is a distinct and necessary part of that obligation.",
+      "score": 2
+    },
+    "unambiguity": {
+      "reason": "One reading throughout — 'against each other' names both operands, and the transparency sentence forecloses the misreading that the floor binds the plate's given colour rather than its composited one.",
+      "score": 2
+    },
+    "verifiability": {
+      "reason": "Both clauses are measurable without judgement: a 7.0 to 1 WCAG ratio between the composited plate and its text, and a straight luminance comparison for which of the two is darker.",
+      "score": 2
+    }
+  },
+  "criteria": "requirement",
+  "criteria_fingerprint": "941b3ec6f6e1c2e4311154b93f3652b2180f8965a70193734339da329202a428",
+  "model": "claude-opus-5",
+  "need": "REQ_OVERLAY_BLACK",
+  "reviewed_fingerprint": "4d581a36aaea7d65c2f4f683386f4b8a4fa0556b82fb596b813f1318998a83fb",
+  "schema": 2
+}

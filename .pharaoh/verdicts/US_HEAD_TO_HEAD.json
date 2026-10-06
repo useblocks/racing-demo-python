@@ -1,0 +1,33 @@
+{
+  "agent": "claude-code",
+  "axes": {
+    "naming_clarity": {
+      "reason": "Title and body are plain stakeholder English with no abbreviations or technical shorthand; 'head to head' is an everyday racing idiom a non-implementer could confirm unaided.",
+      "score": 2
+    },
+    "no_mechanism_leak": {
+      "reason": "Names no class, function, module, table, endpoint or tech choice — 'machine' and 'shared screen' describe the user's physical setup, not an implementation construct.",
+      "score": 2
+    },
+    "parent_fit": {
+      "reason": "The `user_stories` stage declares no `depends_on` and no trace edges, so this need is the root of the V with no parent to engage — the axis is met by default.",
+      "score": 2
+    },
+    "single_user_capability": {
+      "reason": "Centred on one capability (two players driving their own cars simultaneously on a shared screen), but folds in 'on equal terms', a fairness/parity aspect that could ship separately from simultaneous two-player control.",
+      "score": 1,
+      "suggestion": "Drop 'and on equal terms' from this story and, if player parity matters, raise it as its own user story (e.g. 'neither player's car is faster or more responsive than the other's') so the head-to-head capability stays single-aspect like its siblings."
+    },
+    "user_observable": {
+      "reason": "Two people each steering their own car at the same time on one screen is directly watchable; no internal framing is used anywhere in the body.",
+      "score": 2
+    }
+  },
+  "criteria": "feat",
+  "criteria_fingerprint": "bb61c1a1cf63adcf67ee69adf932c3812909a595fa4b3037b66f097932231afe",
+  "model": "claude-opus-5",
+  "need": "US_HEAD_TO_HEAD",
+  "reviewed_fingerprint": "50446ad1e60823a21b37403240aecb14d5def71f6acfb573da54f3087a07ac72",
+  "schema": 2,
+  "summary": "Crisp, plain-language root user story for local two-player simultaneous racing; only weakness is the folded-in 'on equal terms' fairness qualifier, which is a separately shippable aspect and is left unquantified."
+}

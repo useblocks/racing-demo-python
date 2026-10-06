@@ -1,0 +1,38 @@
+{
+  "agent": "claude-code",
+  "axes": {
+    "atomicity": {
+      "reason": "A single shall-clause binding one behaviour (render the car body in the saved colour) to one deadline; no conjoined second obligation.",
+      "score": 2
+    },
+    "comprehensibility": {
+      "reason": "Self-contained and readable on its own: no abbreviations, no forward references, and 'settings document' is ordinary project terminology needing no adjacent requirement to interpret.",
+      "score": 2
+    },
+    "feasibility": {
+      "reason": "Propagating a saved colour value into a rendered frame within one second is routine with a file watcher or an in-process settings signal, and it contradicts nothing else stated in the need or its parent.",
+      "score": 2
+    },
+    "parent_fit": {
+      "reason": "The parent user story asks that each player's car carry a colour of the presenter's choosing, and this requirement substantively covers a distinct part of that: the chosen colour actually reaching that same player's rendered car body.",
+      "score": 2
+    },
+    "unambiguity": {
+      "reason": "One underspecified trigger admits two readings: the title says 'being saved' (an in-game settings save) while the body says 'written to the settings document on disk', which would also cover an external editor writing the file, and the two start the one-second clock at materially different moments.",
+      "score": 1,
+      "suggestion": "Name the single triggering event and its completion point, e.g. 'within one second of the settings save operation completing successfully', and say explicitly whether out-of-band edits to the file are in scope."
+    },
+    "verifiability": {
+      "reason": "The threshold and unit are concrete (one second from the disk write), but the pass criterion for the visual outcome is not: a shaded car body never matches a stored colour value exactly, and no tolerance or observation point (rendered pixels vs. material base colour) is given, nor is the applicable state (game running with that car on screen) stated.",
+      "score": 1,
+      "suggestion": "State what is sampled and how closely it must match, plus the precondition, e.g. 'while a race session is running and the car is in view, the car body material's base colour shall equal the saved RGB value exactly (or within a stated tolerance) in a frame presented no later than 1000 ms after the write completes'."
+    }
+  },
+  "criteria": "requirement",
+  "criteria_fingerprint": "941b3ec6f6e1c2e4311154b93f3652b2180f8965a70193734339da329202a428",
+  "model": "claude-opus-5",
+  "need": "REQ_COLOUR_LIVE",
+  "reviewed_fingerprint": "3ca5b780efa76fac8cb5995866a5ec2bfa688a678d29c21135dec9c1b4b0da09",
+  "schema": 2,
+  "summary": "Crisp, feasible, single-obligation latency requirement on colour propagation; loses marks because the trigger event (in-game save vs any write to the file) and the rendered-colour match criterion are not pinned down."
+}

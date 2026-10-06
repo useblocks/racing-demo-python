@@ -1,0 +1,39 @@
+[project]
+name = "racing-demo"
+version = "0.1.0"
+description = "A two-player local racing game, specified end to end with ubCode traceability"
+readme = "README.md"
+authors = [
+    { name = "Lennard Rhenisch", email = "lennard.rhenisch@useblocks.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "pygame-ce>=2.5.8",
+    "pymunk>=7.3.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.11.17,<0.12.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.1.1",
+    "ruff>=0.16.10",
+]
+
+[project.scripts]
+racing-demo = "racing_demo.app:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+# The agent skill files are installed by `ubc agent install` and must stay as shipped.
+extend-exclude = [".claude", ".agents", ".github"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+# A one-line need marker must stay on one line, however long it is.
+ignore = ["E501"]

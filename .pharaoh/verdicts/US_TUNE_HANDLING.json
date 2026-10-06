@@ -1,0 +1,33 @@
+{
+  "agent": "claude-code",
+  "axes": {
+    "naming_clarity": {
+      "reason": "Title and body are plain stakeholder English with no abbreviations or technical shorthand, and the one domain term - handling - is glossed inline by the three plain-language phrases, so a non-implementer could confirm the whole story unaided.",
+      "score": 2
+    },
+    "no_mechanism_leak": {
+      "reason": "No class, function, module, table, endpoint, config key or technology is named; the handling properties are deliberately paraphrased into plain language rather than given as parameter names.",
+      "score": 2
+    },
+    "parent_fit": {
+      "reason": "The user_stories stage declares no depends_on and no trace edge, so user_story is the root of this project's V and there is no parent obligation to engage with; the axis treats that as fully met.",
+      "score": 2
+    },
+    "single_user_capability": {
+      "reason": "Centred on one capability (handling changes applied live) but folds in three separately tunable properties - top speed, acceleration, cornering - plus the mid-race liveness semantics, and a build that applies handling changes only at the next race start would already deliver part of this story.",
+      "score": 1,
+      "suggestion": "Split the liveness from the tuning: keep one story for the presenter changing the cars' handling, and a separate story for such a change taking effect during a race already in progress. If the three handling properties are meant to be independently adjustable, say so explicitly or give each its own story, so it is unambiguous whether shipping only speed satisfies this story. Sibling stories (US_RACE_LENGTH, US_CAR_COLOURS) each scope exactly one setting - match that granularity."
+    },
+    "user_observable": {
+      "reason": "The effect is stated purely in what an audience sees - the cars visibly travelling faster, gathering speed sooner and turning more sharply the moment the change is made - with no internal framing and nothing requiring source or logs to confirm.",
+      "score": 2
+    }
+  },
+  "criteria": "feat",
+  "criteria_fingerprint": "bb61c1a1cf63adcf67ee69adf932c3812909a595fa4b3037b66f097932231afe",
+  "model": "claude-opus-5",
+  "need": "US_TUNE_HANDLING",
+  "reviewed_fingerprint": "817e98fb4d1dda0d3512c9379246343b1d6ed88294075da7077dd5f9d5a0ed7f",
+  "schema": 2,
+  "summary": "Clean, jargon-free presenter story whose live-tuning effect is vividly observable; the one real weakness is scope breadth - it bundles three distinct tunable handling properties plus the mid-race liveness semantics, which are separately shippable increments."
+}

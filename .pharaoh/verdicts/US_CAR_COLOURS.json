@@ -1,0 +1,34 @@
+{
+  "agent": "claude-code",
+  "axes": {
+    "naming_clarity": {
+      "reason": "Vocabulary is plain stakeholder language, but the title's possessive 'a colour of their choosing' has an ambiguous referent — read alone it says the players pick their own colours, which contradicts the body's 'of my choosing' (the presenter); a non-implementer confirming the title would confirm the wrong actor.",
+      "score": 1,
+      "suggestion": "Rewrite the title so the choosing actor is unambiguous, e.g. 'A presenter assigns each player's car a colour of the presenter's choosing', so title and body name the same actor without needing the body to disambiguate."
+    },
+    "no_mechanism_leak": {
+      "reason": "The body names only domain terms (presenter, player, car, colour, spectator) and no class, function, module, table, endpoint, config key, or technology choice.",
+      "score": 2
+    },
+    "parent_fit": {
+      "reason": "The user_stories stage is the root of this project's V (no depends_on, no trace edge upward), so there is no parent obligation to engage with and the axis is met by default.",
+      "score": 2
+    },
+    "single_user_capability": {
+      "reason": "Centred on one capability (the presenter picks each car's colour) but folds in a second, separately shippable aspect: the enforced constraint that the two colours must differ, which a build could deliver — or omit — independently of free colour choice.",
+      "score": 1,
+      "suggestion": "Keep the story to the single capability 'the presenter chooses each player's car colour' and move the 'must be different from each other' rule down to a requirement, or split it into its own story if distinct-colour enforcement is separately valuable."
+    },
+    "user_observable": {
+      "reason": "The effect is a car rendered in a chosen colour on screen — something the presenter and spectators see directly, with no reference to source or internal logs.",
+      "score": 2
+    }
+  },
+  "criteria": "feat",
+  "criteria_fingerprint": "bb61c1a1cf63adcf67ee69adf932c3812909a595fa4b3037b66f097932231afe",
+  "model": "claude-opus-5",
+  "need": "US_CAR_COLOURS",
+  "reviewed_fingerprint": "164da6ffbbda65c3e9f96ff0be7740cc0e38c613f2524b5a0b4568a26b0bb27b",
+  "schema": 2,
+  "summary": "Clean, crisp presenter-facing story with no mechanism leak; deducted for folding a distinctness constraint into the colour-choice capability and for an ambiguous possessive pronoun in the title."
+}

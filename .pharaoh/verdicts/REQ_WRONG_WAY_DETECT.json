@@ -1,0 +1,36 @@
+{
+  "agent": "claude-code",
+  "axes": {
+    "atomicity": {
+      "reason": "States both when the classification begins and when it ends; facets of one flag, but separately observable.",
+      "score": 1,
+      "suggestion": "Consider splitting the clearing rule."
+    },
+    "comprehensibility": {
+      "reason": "Self-contained, and says what it deliberately excludes.",
+      "score": 2
+    },
+    "feasibility": {
+      "reason": "Falls out of the checkpoint record already kept.",
+      "score": 2
+    },
+    "parent_fit": {
+      "reason": "Delivers the parent's demand to be told at once when driving against the race.",
+      "score": 2
+    },
+    "unambiguity": {
+      "reason": "The second sentence rules out the heading reading explicitly.",
+      "score": 2
+    },
+    "verifiability": {
+      "reason": "Both edges are checkpoint events, so a test drives them exactly with no timing tolerance.",
+      "score": 2
+    }
+  },
+  "criteria": "requirement",
+  "criteria_fingerprint": "941b3ec6f6e1c2e4311154b93f3652b2180f8965a70193734339da329202a428",
+  "model": "claude-opus-5",
+  "need": "REQ_WRONG_WAY_DETECT",
+  "reviewed_fingerprint": "4866a46f4805868bdf3a5abb534ddfdd96d54b2f57e75c780f62b1e63030fd63",
+  "schema": 2
+}

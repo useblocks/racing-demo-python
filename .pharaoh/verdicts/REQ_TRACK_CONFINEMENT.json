@@ -1,0 +1,42 @@
+{
+  "agent": "claude-code",
+  "axes": {
+    "atomicity": {
+      "reason": "Exactly one obligation is stated - the car body centre stays within half a track width of the centreline at the end of every simulation step - with the 'so that' clause serving as rationale rather than a second independent requirement.",
+      "score": 2,
+      "suggestion": ""
+    },
+    "comprehensibility": {
+      "reason": "Self-contained and intelligible on its own: no undefined abbreviations and no forward references, with car body centre, track centreline, track width and simulation step being ordinary domain terms a reader can take at face value.",
+      "score": 2,
+      "suggestion": ""
+    },
+    "feasibility": {
+      "reason": "A per-step position invariant on the car centre is straightforwardly implementable with standard collision response or position clamping, and it contradicts nothing else stated.",
+      "score": 2,
+      "suggestion": ""
+    },
+    "parent_fit": {
+      "reason": "The parent US_FAIR_LAPS obliges the system to credit a lap only when the entire circuit has been driven; this requirement instead specifies a physical containment invariant, which blocks only the parent's 'cutting across the middle' abuse and says nothing about lap crediting or the back-and-forth-over-the-same-line abuse.",
+      "score": 1,
+      "suggestion": "Either restate the obligation in terms the parent actually asks for (a lap is credited only after the car has passed every sector/checkpoint in order), or add an explicit sentence tying confinement to lap validity so the content engages the crediting rule rather than only its motivation."
+    },
+    "unambiguity": {
+      "reason": "The shall-clause has one reading, but it conflicts with the requirement's own title ('keep every car inside the drivable surface') and its 'so that no car reaches the interior or the exterior' rationale: constraining only the centre point permits a car of non-zero width to overhang the edge, so a reader is left unsure whether the centre or the whole body is the constrained entity.",
+      "score": 1,
+      "suggestion": "Pick one and make title, clause and rationale agree - either constrain the whole car footprint ('no part of any car body shall lie outside the drivable surface') or keep the centre-point rule and drop the whole-body promise from the title and rationale."
+    },
+    "verifiability": {
+      "reason": "The predicate is directionally testable (measure centre-to-centreline distance each step against a half-width threshold), but 'half a track width' leaves the measurable reference undefined - whether width is a global constant or varies per point along the circuit - and the distance metric to the centreline (perpendicular offset vs. distance to nearest centreline point) and boundary inclusivity are unstated.",
+      "score": 1,
+      "suggestion": "Name the exact measurement: e.g. 'the perpendicular distance from the car body centre to the nearest point of the track centreline shall be less than or equal to half the track width at that point (track width W = <value/parameter>)'."
+    }
+  },
+  "criteria": "requirement",
+  "criteria_fingerprint": "941b3ec6f6e1c2e4311154b93f3652b2180f8965a70193734339da329202a428",
+  "model": "claude-opus-5",
+  "need": "REQ_TRACK_CONFINEMENT",
+  "reviewed_fingerprint": "cc4fc6c40845ff256db08c5526e7a0a2960aa17ea4bfadd9d6980267de00a985",
+  "schema": 2,
+  "summary": "Crisp single-obligation invariant, but it constrains the car body CENTRE while its title and rationale promise whole-body containment, and it specifies a containment rule rather than the lap-crediting obligation its parent user story actually asks for."
+}

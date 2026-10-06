@@ -1,0 +1,40 @@
+{
+  "agent": "claude-code",
+  "axes": {
+    "atomicity": {
+      "reason": "Two 'shall' clauses are conjoined - a global uniform-body-colour mandate and the forward-marker mandate - but the first is the premise the second's 'that body colour' contrast depends on, so they are coupled facets rather than fully independent obligations.",
+      "score": 1,
+      "suggestion": "Split the uniform body colour into its own requirement, or restate it as a stated precondition, so this need carries only the forward-marker obligation."
+    },
+    "comprehensibility": {
+      "reason": "Self-contained: the forward third is pinned to the body's own long axis and the contrast ratio is defined inline with its WCAG 2.1 formula and operand order, so no external lookup or forward reference is needed.",
+      "score": 2
+    },
+    "feasibility": {
+      "reason": "Trivially implementable for flat-shaded cars, but the strict 'one single uniform colour' body forbids shading, texture and lighting, and ordinary anti-aliased edges produce intermediate pixels that a literal reading already violates.",
+      "score": 1,
+      "suggestion": "Scope the uniformity to the nominal fill colour, or allow a stated tolerance excluding anti-aliased boundary pixels, so standard rendering does not breach the requirement by construction."
+    },
+    "parent_fit": {
+      "reason": "The marker's front-only placement plus the mandated contrast against the body colour directly deliver the at-a-glance facing cue US_CAR_ORIENTATION asks for.",
+      "score": 2
+    },
+    "unambiguity": {
+      "reason": "'render over the forward third ... a marker' reads either as covering that whole third or as merely lying somewhere within it, two implementations a test would judge differently, though both still yield a front-facing cue.",
+      "score": 1,
+      "suggestion": "Say explicitly whether the marker must cover the forward third or only be contained within it, and clarify that 'one single uniform colour' is per car body rather than one colour shared across all cars."
+    },
+    "verifiability": {
+      "reason": "The contrast threshold, its formula and the rear-two-thirds exclusion are concretely testable, but no lower bound on the marker's size or coverage is stated, so a single pixel inside the forward third would pass as written.",
+      "score": 1,
+      "suggestion": "State a minimum marker extent - e.g. the marker shall cover at least N percent of the forward third's projected area - so a test has a pass floor as well as the existing ceiling."
+    }
+  },
+  "criteria": "requirement",
+  "criteria_fingerprint": "941b3ec6f6e1c2e4311154b93f3652b2180f8965a70193734339da329202a428",
+  "model": "claude-opus-5",
+  "need": "REQ_CAR_NOSE",
+  "reviewed_fingerprint": "b2367a70b9cb506e028fd812b8b09ffd4a2def8f10e495156744a3a8983b7b38",
+  "schema": 2,
+  "summary": "A well-quantified front-marker requirement whose contrast rule is exemplary, but it bundles a separate uniform-body-colour mandate, states no lower bound on the marker's extent, and its strict uniformity wording collides with ordinary anti-aliased rendering."
+}

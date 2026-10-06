@@ -1,0 +1,40 @@
+{
+  "agent": "claude-code",
+  "axes": {
+    "atomicity": {
+      "reason": "It states exactly one obligation - continue using the last accepted settings record - with a single compound trigger condition (unparseable or out-of-range) rather than two independent requirements.",
+      "score": 2
+    },
+    "comprehensibility": {
+      "reason": "It uses no abbreviations and reads on its own, but leans on 'the permitted range declared for that value' and on an undefined document/record split, both of which a reader must resolve from material outside this requirement.",
+      "score": 1,
+      "suggestion": "Point at the artefact that declares the permitted ranges, and state in one clause what a settings document contains, so the requirement stands without external inference."
+    },
+    "feasibility": {
+      "reason": "Retaining the last validated settings in memory and rejecting a document that fails parsing or range validation is routine with known technology and contradicts nothing else stated.",
+      "score": 2
+    },
+    "parent_fit": {
+      "reason": "The parent US_TUNE_HANDLING obliges handling changes to take effect on both cars mid-race, while this requirement only governs fallback on an invalid saved settings document and never mentions handling, cars, or live application, so it engages with the parent's mechanism tangentially rather than addressing its obligation.",
+      "score": 1,
+      "suggestion": "Tie the requirement explicitly to the parent's subject, e.g. state that the cars continue to use the last accepted handling values (speed, acceleration, turn rate) and that the race in progress is unaffected when an invalid settings document is saved."
+    },
+    "unambiguity": {
+      "reason": "The core reading (whole-record fallback, not per-value patching) is clear, but 'accepted' is never defined - it could mean passed validation, was applied to the running game, or was confirmed by a user - and 'settings document' versus 'settings record' leaves it unclear whether these are the same artefact.",
+      "score": 1,
+      "suggestion": "Define 'accepted' as a single observable event (e.g. a settings document that passed validation and was applied) and use one consistent term for the persisted document and the in-use record."
+    },
+    "verifiability": {
+      "reason": "An unparseable document and an out-of-range value are both directly testable, but the requirement defines no behaviour for the case where no settings record has ever been accepted, so a tester cannot derive the expected outcome on first run.",
+      "score": 1,
+      "suggestion": "Add the initial-state condition, e.g. state which defaults apply when no settings record has yet been accepted, and name where the permitted ranges are declared so a test can bind concrete boundary values."
+    }
+  },
+  "criteria": "requirement",
+  "criteria_fingerprint": "941b3ec6f6e1c2e4311154b93f3652b2180f8965a70193734339da329202a428",
+  "model": "claude-opus-5",
+  "need": "REQ_SETTINGS_INVALID",
+  "reviewed_fingerprint": "a7f3bc93ad5ed3fe15f14d7ad878d20877316ff382d10ec774bce1979741e516",
+  "schema": 2,
+  "summary": "A clean, single-obligation fallback requirement, but it engages only tangentially with its parent user story (live handling changes during a race) and leaves 'accepted', the document/record distinction, and the no-prior-record case unspecified."
+}

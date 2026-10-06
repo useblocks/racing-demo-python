@@ -1,0 +1,38 @@
+{
+  "agent": "claude-code",
+  "axes": {
+    "atomicity": {
+      "reason": "Width, single-colour fill and contrast-vs-surface are facets of one border obligation, but the trailing sentence adds a separate fleet-wide constraint (all cars share that one border colour) that serves cross-car consistency rather than car-vs-surface separation.",
+      "score": 1,
+      "suggestion": "Keep the shall-clause to the car-vs-surface border (width, uniform colour, contrast ratio) and move 'Every car's border carries that same one colour' into its own requirement about border-colour consistency across cars."
+    },
+    "comprehensibility": {
+      "reason": "It is readable standalone: it spells out the contrast-ratio formula and its operand ordering inline, carries its own rationale, and uses only project-domain terms ('world units', 'drivable surface') that a glossary would define.",
+      "score": 2
+    },
+    "feasibility": {
+      "reason": "Outlining a car silhouette with a fixed-colour band is routine rendering work, and a single border colour meeting 2.0:1 against one uniform surface colour is trivially satisfiable; nothing in the need's own context contradicts it.",
+      "score": 2
+    },
+    "parent_fit": {
+      "reason": "It substantively delivers one distinct pair of the parent story's 'plainly distinct' obligation - car body versus drivable surface - by mandating a measurable contrast border rather than merely asserting distinctness.",
+      "score": 2
+    },
+    "unambiguity": {
+      "reason": "Core meaning is clear, but 'a border ... one and a half world units wide' does not say whether that width is measured outward from the body silhouette, inward, or straddling it, and the clause is silent on whether the obligation still holds when a car is not over the drivable surface.",
+      "score": 1,
+      "suggestion": "State the measurement basis explicitly (e.g. 'extending at least 1.5 world units outward from the car body silhouette') and say whether the border is drawn at all times or only while the car overlaps the drivable surface."
+    },
+    "verifiability": {
+      "reason": "Every condition is measurable from a rendered frame: border width in world units (>= 1.5), a single uniform border colour, and a WCAG 2.1 contrast ratio >= 2.0:1 whose formula is stated inline, so no subjective judgement is needed.",
+      "score": 2
+    }
+  },
+  "criteria": "requirement",
+  "criteria_fingerprint": "941b3ec6f6e1c2e4311154b93f3652b2180f8965a70193734339da329202a428",
+  "model": "claude-opus-5",
+  "need": "REQ_CAR_SEPARATION",
+  "reviewed_fingerprint": "9903d2bcc8bea253e6116f00f7835d73db752cb43dfdafc409cd6ec5f08174b1",
+  "schema": 2,
+  "summary": "Concrete, measurable border requirement that directly serves the parent story's car-vs-track separation; loses marks for bundling a cross-car colour-consistency constraint onto the separation obligation and for leaving the border's measurement basis and off-surface behaviour underspecified."
+}

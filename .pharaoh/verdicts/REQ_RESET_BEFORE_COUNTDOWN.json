@@ -1,0 +1,36 @@
+{
+  "agent": "claude-code",
+  "axes": {
+    "atomicity": {
+      "reason": "Names three values - position, orientation and velocity - restored by one deadline; one obligation, but each is separately observable.",
+      "score": 1,
+      "suggestion": "Consider splitting velocity from pose."
+    },
+    "comprehensibility": {
+      "reason": "Self-contained; the closing clause says what it is ruling out.",
+      "score": 2
+    },
+    "feasibility": {
+      "reason": "Demonstrated: the cars are held on the grid for the whole countdown.",
+      "score": 2
+    },
+    "parent_fit": {
+      "reason": "Delivers the parent's 'on equal terms' by ruling out a start where one car is still where the last race left it.",
+      "score": 2
+    },
+    "unambiguity": {
+      "reason": "'before the first instant of the start countdown' admits one reading.",
+      "score": 2
+    },
+    "verifiability": {
+      "reason": "The deadline is a named instant and the values are directly readable, so a test can sample at that instant.",
+      "score": 2
+    }
+  },
+  "criteria": "requirement",
+  "criteria_fingerprint": "941b3ec6f6e1c2e4311154b93f3652b2180f8965a70193734339da329202a428",
+  "model": "claude-opus-5",
+  "need": "REQ_RESET_BEFORE_COUNTDOWN",
+  "reviewed_fingerprint": "305771aab6c7dc9f9238e81c02fbbf2687837303b7d32b2e0e58b72d41a64a46",
+  "schema": 2
+}

@@ -1,0 +1,38 @@
+{
+  "agent": "claude-code",
+  "axes": {
+    "atomicity": {
+      "reason": "Expresses one obligation - the marker's orientation equals the body's orientation; the trailing clauses are rationale and restatement, not separable requirements.",
+      "score": 2
+    },
+    "comprehensibility": {
+      "reason": "Self-contained and intelligible alone - no abbreviations, no forward references, and 'forward marker' and 'body' are self-explanatory project terms.",
+      "score": 2
+    },
+    "feasibility": {
+      "reason": "Trivially implementable by deriving the marker's transform from the body's facing, and it contradicts nothing else stated.",
+      "score": 2
+    },
+    "parent_fit": {
+      "reason": "Directly serves the parent's 'tell at a glance which way the car is pointing' by binding the forward marker to body facing rather than direction of travel, which is exactly the post-spin case US_CAR_ORIENTATION describes.",
+      "score": 2
+    },
+    "unambiguity": {
+      "reason": "The orientation clause has one reading, but 'so the marker always lies over the front of the body' leaves open whether the marker's POSITION is also constrained, since equal orientation does not entail placement over the front.",
+      "score": 1,
+      "suggestion": "Either drop the positional consequence clause or promote it to an explicit obligation with a defined anchor point on the body, so the scope of the requirement is unambiguous."
+    },
+    "verifiability": {
+      "reason": "Directionally testable by comparing marker and body rotation, but no angular tolerance is given and 'at every moment of a race' names no measurable sampling condition.",
+      "score": 1,
+      "suggestion": "State the success condition measurably, e.g. 'the marker's rotation differs from the body's rotation by no more than X degrees, evaluated on every rendered frame', and give a measurable criterion for 'lies over the front of the body' if placement is meant to be verified too."
+    }
+  },
+  "criteria": "requirement",
+  "criteria_fingerprint": "941b3ec6f6e1c2e4311154b93f3652b2180f8965a70193734339da329202a428",
+  "model": "claude-opus-5",
+  "need": "REQ_NOSE_ALIGNED",
+  "reviewed_fingerprint": "faf7889e01d28e5437d5cb4722b6bb8792e4318d9f2edf59bad333863cce0e6a",
+  "schema": 2,
+  "summary": "Sound, feasible, single-obligation requirement that squarely serves the parent user story; marked down for an unspecified angular tolerance / sampling condition and for a trailing positional clause that blurs whether marker POSITION is in scope."
+}

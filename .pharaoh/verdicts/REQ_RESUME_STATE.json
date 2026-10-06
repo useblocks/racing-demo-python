@@ -1,0 +1,40 @@
+{
+  "agent": "claude-code",
+  "axes": {
+    "atomicity": {
+      "reason": "One 'shall restore' verb, but it bundles a positive obligation over five state items spanning two concerns (car kinematics vs. player progress tracking) with a separate negative obligation carried by 'and no others'.",
+      "score": 1,
+      "suggestion": "Drop the negative 'and no others' clause into its own requirement (or a scoping note), leaving this one as the single positive obligation to restore the named values; if car kinematics and player progress are verified and implemented independently, consider splitting them into two requirements."
+    },
+    "comprehensibility": {
+      "reason": "Readable on its own for the enumerated values, but 'the suspended state' is used with a definite article while neither the state nor its entry and exit transitions are defined here, and 'credited' lap count presumes a lap-crediting rule stated elsewhere.",
+      "score": 1,
+      "suggestion": "Name the triggering transition concretely (e.g. 'on the resume command being accepted while the race is suspended') instead of the bare 'on leaving the suspended state', so the requirement stands without the reader first locating the pause requirement."
+    },
+    "feasibility": {
+      "reason": "Snapshotting and writing back five scalar/vector state fields is routine with known technology and nothing in the requirement or its parent contradicts it.",
+      "score": 2
+    },
+    "parent_fit": {
+      "reason": "The parent story US_PAUSE_RESUME asks that a race continue from exactly the point at which it stopped, and this requirement substantively delivers that distinct part by naming the concrete race values that must survive suspension.",
+      "score": 2
+    },
+    "unambiguity": {
+      "reason": "The core obligation reads one way, but 'and no others' admits two materially different readings - that other state must not be restored (so e.g. the race clock must reset) versus that this list is merely the exhaustive guaranteed set - and the list mixes car-scoped and player-scoped values without saying how cars map to players.",
+      "score": 1,
+      "suggestion": "Say plainly which is meant, e.g. 'values not listed here are outside the scope of this requirement' versus 'all other race state shall be reinitialised', and use one consistent subject (per car or per player) with the mapping between them stated."
+    },
+    "verifiability": {
+      "reason": "Directionally testable by snapshot-and-compare, but no equality tolerance is stated for the continuous position/orientation/velocity values, and the negative 'and no others' obligation ranges over an unenumerated state space so no finite test can confirm it.",
+      "score": 1,
+      "suggestion": "State the comparison criterion for the continuous values explicitly (bit-identical, or equal within a named epsilon per unit), and replace 'and no others' with a bounded, checkable statement over a named state set rather than an open-ended negative."
+    }
+  },
+  "criteria": "requirement",
+  "criteria_fingerprint": "941b3ec6f6e1c2e4311154b93f3652b2180f8965a70193734339da329202a428",
+  "model": "claude-opus-5",
+  "need": "REQ_RESUME_STATE",
+  "reviewed_fingerprint": "6e22b6da3dff873bd713c0b9957837934e79ca9132c80c8bd01f6195987623c3",
+  "schema": 2,
+  "summary": "Restores a well-enumerated state set on resume, but the 'and no others' exclusion clause is ambiguous and unbounded, no comparison tolerance is given for the float-valued kinematic terms, and 'the suspended state' is not defined locally."
+}

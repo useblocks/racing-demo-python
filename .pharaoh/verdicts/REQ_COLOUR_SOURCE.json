@@ -1,0 +1,40 @@
+{
+  "agent": "claude-code",
+  "axes": {
+    "atomicity": {
+      "reason": "It bundles the sourcing obligation (read two per-player colours from the settings document) with a separable data-format obligation (three components in 0.0 to 1.0), which would stand alone as its own requirement if removed.",
+      "score": 1,
+      "suggestion": "Keep the sourcing obligation here and move the colour value representation (component count, colour model, permitted range) into its own requirement that this one can reference."
+    },
+    "comprehensibility": {
+      "reason": "The wording is plain and free of undefined abbreviations, but the settings document is introduced with a definite article and no identification, so the reader must look elsewhere to learn which artefact is meant.",
+      "score": 1,
+      "suggestion": "Identify the settings document by its project name or path, or link this requirement to the need that defines it."
+    },
+    "feasibility": {
+      "reason": "Reading two normalised colour triples from a user-editable settings file is routine with known technology and contradicts nothing else stated in the need or its parent.",
+      "score": 2
+    },
+    "parent_fit": {
+      "reason": "It substantively addresses the presenter-chooses-the-colour part of US_CAR_COLOURS by requiring two per-player colour values to come from user-editable settings rather than being fixed.",
+      "score": 2
+    },
+    "unambiguity": {
+      "reason": "The core obligation reads one way, but three components in the range 0.0 to 1.0 admits more than one colour model (RGB and HSV both fit and yield different colours), and exactly two leaves it open whether additional settings entries are an error or merely ignored.",
+      "score": 1,
+      "suggestion": "State the colour model by name and say explicitly whether a settings document carrying other than two colour entries is rejected or partially honoured."
+    },
+    "verifiability": {
+      "reason": "Cardinality, per-player binding and the 0.0 to 1.0 range are directly testable, but the colour model behind three components is never named and no success condition is stated for a missing, extra or out-of-range settings value, so a test writer must invent those expectations.",
+      "score": 1,
+      "suggestion": "Name the colour model explicitly (for example three RGB components) and add the defined outcome when a colour entry is absent, malformed or outside the range, so every branch has a checkable expected result."
+    }
+  },
+  "criteria": "requirement",
+  "criteria_fingerprint": "941b3ec6f6e1c2e4311154b93f3652b2180f8965a70193734339da329202a428",
+  "model": "claude-opus-5",
+  "need": "REQ_COLOUR_SOURCE",
+  "reviewed_fingerprint": "15eb75a7c307a7619077f861ded324e3d4075dd6b1c892eef746b744abdf6a74",
+  "schema": 2,
+  "summary": "Sound, feasible sourcing requirement for the two per-player car colours, weakened by an unnamed colour model, an unidentified settings document, no stated behaviour for missing or out-of-range values, and a bundled value-format constraint."
+}

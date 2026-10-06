@@ -1,0 +1,18 @@
+# Edit this file while the game is running.
+#
+# Applied immediately : max_speed, acceleration, turn_rate, player_colours
+# Applied next race   : laps_to_win
+#
+# player_colours holds exactly two colours, player one first. Each colour is
+# three numbers (red, green, blue), each in 0.0 ..= 1.0. A file that does not
+# parse, or that carries a value out of range, is rejected whole and the last
+# good settings stay in force.
+
+max_speed = 420.0
+acceleration = 260.0
+turn_rate = 3.2
+laps_to_win = 3
+player_colours = [
+    [0.90, 0.22, 0.21],
+    [0.20, 0.51, 0.90],
+]

@@ -1,0 +1,40 @@
+{
+  "agent": "claude-code",
+  "axes": {
+    "atomicity": {
+      "reason": "One obligation is stated twice, positively (read the three values from the settings document) and negatively (use no build-time-fixed value), and it spans three distinct quantities; these are closely related facets rather than independent requirements, but they are more than one aspect.",
+      "score": 1,
+      "suggestion": "Drop the redundant negative clause and state the single obligation once, e.g. the game shall take top speed, acceleration rate and turn rate solely from <named settings file>; if the three quantities need independent treatment, split them into three requirements."
+    },
+    "comprehensibility": {
+      "reason": "The prose is plain and needs no glossary, but the definite article in the settings document points at an artefact the reader has to locate elsewhere before the requirement can be acted on.",
+      "score": 1,
+      "suggestion": "Replace the settings document with the artefact's actual name or path so the requirement stands alone."
+    },
+    "feasibility": {
+      "reason": "Reading three numeric handling parameters from a configuration file is routine with known technology, and nothing here contradicts the parent story or the rest of the requirement.",
+      "score": 2
+    },
+    "parent_fit": {
+      "reason": "Top speed, acceleration rate and turn rate map one-for-one onto the parent story's how fast they travel / how quickly they gather speed / how sharply they turn, and moving those values out of the build substantively delivers the user-editable part of that obligation.",
+      "score": 2
+    },
+    "unambiguity": {
+      "reason": "The core direction is single-valued, but the settings document is an unresolved definite reference, read is silent on once-at-load versus continuous re-read, and use no value that was fixed when the game was built can be read either as forbidding any built-in fallback or only as forbidding hardcoded operating values.",
+      "score": 1,
+      "suggestion": "Identify the settings document by path, say explicitly when the value is read, and state what the game does when a setting is absent or invalid so the fallback question has exactly one answer."
+    },
+    "verifiability": {
+      "reason": "A test could edit the settings and assert the game uses the new values, but the requirement names no concrete document, no setting keys, no units or ranges, and no point at which the read occurs, so the pass condition must be invented by the tester.",
+      "score": 1,
+      "suggestion": "Name the settings file and the three keys, give each a unit and a valid range, and state when the value is read (at startup, on file change, or on every use) so a test has a defined success condition."
+    }
+  },
+  "criteria": "requirement",
+  "criteria_fingerprint": "941b3ec6f6e1c2e4311154b93f3652b2180f8965a70193734339da329202a428",
+  "model": "claude-opus-5",
+  "need": "REQ_HANDLING_SOURCE",
+  "reviewed_fingerprint": "85e64024c24993c716090409a1fb20644609ddc8ff2b62ee2a9422c7d30e3b4f",
+  "schema": 2,
+  "summary": "Sound decomposition of the user-editable half of US_TUNE_HANDLING, but the settings document is never identified, the read timing is unstated, and the no-build-fixed-value clause leaves the missing/invalid-setting case open."
+}
